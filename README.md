@@ -70,8 +70,51 @@ checks, 3 test panel), for 43 total.
 ## Demo
 
 The full loop (legacy in, spec out, resurrected app out, diff, test run)
-is demoable in `npm run dev` since M4. A hosted zero-key demo and a
-3-minute video land in M5.
+is demoable in `npm run dev` since M4. The ≤3-minute screen recording
+follows `DEMO_SCRIPT.md` (beat sheet, honesty note, recording
+checklist).
+
+### Hosted demo (zero-key, judge-runnable)
+
+The app is a fully static Vite build: no backend, no network calls,
+no environment variables, no accounts. Any static host serving `dist/`
+works, and so does a local run:
+
+```sh
+npm run build
+npm run preview
+```
+
+Verified in the M5 demo-package round: the production bundle contains
+the diff section, the test-panel button, and the legacy source text,
+and no source file references `fetch`, `axios`, or environment
+variables. Judges need nothing but the URL.
+
+## How Kiro was used (honest account)
+
+- Specs: `.kiro/specs/dead-stack-resurrector/` (requirements, design,
+  tasks) and the generated
+  `.kiro/specs/legacy-faq-accordion/modernization-spec.md`.
+- Hooks: `.kiro/hooks/test-and-lint.json` plus a pre-commit hook that
+  runs tests and lint on commit.
+- Steering: `.kiro/steering/` (product and technical constraints).
+- Not yet done: no logged-in Kiro agent session has run in this
+  environment. The Kiro CLI (2.37.0) is installed, but login needs the
+  user's Google SSO step, which is a main-agent item. The `.kiro`
+  files were authored as repo files, and the Devpost writeup must say
+  exactly this until a real Kiro agent session runs.
+
+## Repository setup (for the main agent, November)
+
+- Public repo, root contains `/.kiro` (never gitignored) and the MIT
+  LICENSE, so the license is detectable in About.
+- Suggested topics: `kiro`, `kiroween`, `hackathon`, `typescript`,
+  `react`, `vite`, `vitest`, `legacy-modernization`, `refactoring`,
+  `jquery-to-react`.
+- Suggested About description: "Dead Stack Resurrector: resurrect a
+  legacy jQuery plugin as a modern TypeScript/React app, driven by a
+  Kiro spec, hooks, and steering workflow, with a before/after diff
+  viewer and a one-click test panel."
 
 ## Scope honesty
 
