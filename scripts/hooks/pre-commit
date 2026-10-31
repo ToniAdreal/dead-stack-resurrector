@@ -1,0 +1,4 @@
+#!/bin/sh
+# Installed by scripts/install-hooks.sh. Mirrors .kiro/hooks/test-and-lint.json.
+npm test || exit 1
+npm run lint || exit 1
