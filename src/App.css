@@ -161,6 +161,67 @@
   }
 }
 
+/* M4: diff viewer + test panel. Tinted backgrounds (not fixed colors)
+   so the rows stay readable in both light and dark themes. */
+.diff-viewer {
+  text-align: left;
+}
+
+.diff-lines {
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 8px;
+  overflow-x: auto;
+}
+
+.diff-line {
+  display: flex;
+  gap: 8px;
+  white-space: pre;
+}
+
+.diff-added {
+  background: rgba(0, 128, 0, 0.12);
+}
+
+.diff-removed {
+  background: rgba(200, 0, 0, 0.1);
+}
+
+.diff-lineno {
+  width: 3em;
+  text-align: right;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.diff-sign {
+  width: 1em;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.test-panel {
+  text-align: left;
+}
+
+.test-results ul {
+  list-style: none;
+  padding: 0;
+}
+
+.check-pass {
+  color: #1a7f37;
+}
+
+.check-fail {
+  color: #cf222e;
+}
+
 .ticks {
   position: relative;
   width: 100%;

@@ -32,7 +32,19 @@ this repo under `.kiro` so the Kiro workflow is auditable.
   (the resurrected component, wired into the app shell), `resurrect.ts`
   (plan + generated component source derived from the M2 analysis),
   and behavior tests mirroring the spec's acceptance criteria.
-- `src/` — the React app (diff UI in M4).
+- `src/diff/` — the M4 line diff engine (LCS-based, pure function)
+  and the before/after diff viewer (unified view, per-side line
+  numbers, added/removed/unchanged counts).
+- `src/testpanel/` — the M4 one-click test panel: a button runs
+  in-browser verification checks against the before/after sources
+  (mirroring the spec's acceptance criteria; comments are stripped
+  before matching so doc mentions of legacy APIs do not count as
+  surviving code) and reports a PASS/FAIL verdict per criterion.
+  The full Vitest suite (`npm test`) covers the same criteria with
+  behavior tests.
+- `src/` — the React app shell, wiring the resurrected accordion, the
+  diff viewer, and the test panel into one demoable loop (the
+  before/after sources reach the UI via Vite `?raw` imports).
 
 ## Quick start
 
@@ -51,14 +63,15 @@ npm test
 
 M1 ships a scaffold smoke test. M2 adds 13 analyzer/spec tests
 (8 analyzer, 5 spec generator). M3 adds 10 resurrection tests
-(6 component behavior tests, 4 engine tests). M4 adds the
-diff/test-panel UI.
+(6 component behavior tests, 4 engine tests). M4 adds 18 diff and
+test-panel tests (7 diff engine, 3 diff viewer, 5 verification
+checks, 3 test panel), for 43 total.
 
 ## Demo
 
 The full loop (legacy in, spec out, resurrected app out, diff, test run)
-becomes demoable in M4. A hosted zero-key demo and a 3-minute video land
-in M5.
+is demoable in `npm run dev` since M4. A hosted zero-key demo and a
+3-minute video land in M5.
 
 ## Scope honesty
 

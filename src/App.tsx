@@ -1,6 +1,12 @@
+import DiffViewer from './diff/DiffViewer';
 import FaqAccordion from './resurrected/FaqAccordion';
 import { SAMPLE_FAQ_ITEMS } from './resurrected/sampleFaqItems';
 import { PIPELINE_STAGES } from './stages';
+import TestPanel from './testpanel/TestPanel';
+// Raw source text for the M4 diff viewer and test panel. Vite serves
+// these as strings at build time; nothing here executes legacy code.
+import legacySource from '../legacy/jquery-faq-accordion.js?raw';
+import resurrectedSource from './resurrected/FaqAccordion.tsx?raw';
 
 export default function App() {
   return (
@@ -16,8 +22,9 @@ export default function App() {
         ))}
       </ol>
       <p>
-        Milestones 1 to 3 are complete: scaffold, analyzer/spec generator,
-        and resurrection engine. The diff viewer lands in M4.
+        Milestones 1 to 4 are complete: scaffold, analyzer/spec generator,
+        resurrection engine, and the diff viewer plus test panel below.
+        Together they demo the full loop end to end.
       </p>
       <section>
         <h2>Resurrected app: FAQ accordion</h2>
@@ -27,6 +34,29 @@ export default function App() {
           open at a time.
         </p>
         <FaqAccordion items={SAMPLE_FAQ_ITEMS} />
+      </section>
+      <section>
+        <h2>Before / after diff</h2>
+        <p>
+          The legacy plugin source on the left of each line number pair,
+          the resurrected React component on the right. Removed lines
+          are the legacy code that is gone; added lines are its modern
+          replacement.
+        </p>
+        <DiffViewer
+          before={legacySource}
+          after={resurrectedSource}
+          beforeLabel="legacy/jquery-faq-accordion.js"
+          afterLabel="src/resurrected/FaqAccordion.tsx"
+        />
+      </section>
+      <section>
+        <h2>Test panel</h2>
+        <p>
+          One click verifies the resurrection against the spec&apos;s
+          acceptance criteria, using the sources shown above.
+        </p>
+        <TestPanel before={legacySource} after={resurrectedSource} />
       </section>
     </main>
   );
