@@ -23,7 +23,12 @@ this repo under `.kiro` so the Kiro workflow is auditable.
 - `.kiro/specs/dead-stack-resurrector/` — requirements, design, tasks.
 - `.kiro/hooks/` — test-and-lint hook (save/commit).
 - `.kiro/steering/` — product and technical constraints.
-- `src/` — the React app (analyzer in M2, engine in M3, diff UI in M4).
+- `src/analyzer/` — the M2 analyzer and spec generator (static, never
+  executes the legacy source).
+- `.kiro/specs/legacy-faq-accordion/modernization-spec.md` — the
+  generated spec for the shipped sample; regenerate with
+  `npm run generate-spec`.
+- `src/` — the React app (engine in M3, diff UI in M4).
 
 ## Quick start
 
@@ -40,8 +45,9 @@ npm run lint
 npm test
 ```
 
-M1 ships a scaffold smoke test. M2 adds analyzer/spec tests, M3 adds
-generated resurrection tests, M4 adds the diff/test-panel UI.
+M1 ships a scaffold smoke test. M2 adds 13 analyzer/spec tests
+(8 analyzer, 5 spec generator). M3 adds generated resurrection tests,
+M4 adds the diff/test-panel UI.
 
 ## Demo
 
