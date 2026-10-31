@@ -28,7 +28,11 @@ this repo under `.kiro` so the Kiro workflow is auditable.
 - `.kiro/specs/legacy-faq-accordion/modernization-spec.md` — the
   generated spec for the shipped sample; regenerate with
   `npm run generate-spec`.
-- `src/` — the React app (engine in M3, diff UI in M4).
+- `src/resurrected/` — the M3 resurrection engine: `FaqAccordion`
+  (the resurrected component, wired into the app shell), `resurrect.ts`
+  (plan + generated component source derived from the M2 analysis),
+  and behavior tests mirroring the spec's acceptance criteria.
+- `src/` — the React app (diff UI in M4).
 
 ## Quick start
 
@@ -46,8 +50,9 @@ npm test
 ```
 
 M1 ships a scaffold smoke test. M2 adds 13 analyzer/spec tests
-(8 analyzer, 5 spec generator). M3 adds generated resurrection tests,
-M4 adds the diff/test-panel UI.
+(8 analyzer, 5 spec generator). M3 adds 10 resurrection tests
+(6 component behavior tests, 4 engine tests). M4 adds the
+diff/test-panel UI.
 
 ## Demo
 

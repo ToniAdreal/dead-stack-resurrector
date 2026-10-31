@@ -1,3 +1,5 @@
+import FaqAccordion from './resurrected/FaqAccordion';
+import { SAMPLE_FAQ_ITEMS } from './resurrected/sampleFaqItems';
 import { PIPELINE_STAGES } from './stages';
 
 export default function App() {
@@ -14,9 +16,18 @@ export default function App() {
         ))}
       </ol>
       <p>
-        Milestone 1 (scaffold) is complete. The analyzer, resurrection engine,
-        and diff viewer land in M2, M3, and M4.
+        Milestones 1 to 3 are complete: scaffold, analyzer/spec generator,
+        and resurrection engine. The diff viewer lands in M4.
       </p>
+      <section>
+        <h2>Resurrected app: FAQ accordion</h2>
+        <p>
+          The legacy jQuery plugin, resurrected as a React component.
+          Click a question to toggle its answer; only one answer stays
+          open at a time.
+        </p>
+        <FaqAccordion items={SAMPLE_FAQ_ITEMS} />
+      </section>
     </main>
   );
 }
