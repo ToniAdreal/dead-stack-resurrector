@@ -103,12 +103,16 @@ variables. Judges need nothing but the URL.
   repo. It verified the work (43 tests passing, lint at 0 errors,
   build succeeding), ticked tasks M2 to M4 in
   `.kiro/specs/dead-stack-resurrector/tasks.md`, and added a dated
-  "Verification log" there. M5 (hosted URL and build log) is still
-  unchecked.
+  "Verification log" there.
+- Second real Kiro session: later on 2026-11-30 a second logged-in Kiro
+  CLI session re-ran tests, lint and build, checked the hosted demo at
+  https://toniadreal.github.io/dead-stack-resurrector/ (HTTP 200, assets
+  200, bundle identical to the local build), wrote `BUILD_LOG.md`, and
+  ticked M5. `BUILD_LOG.md` records the exact results.
 - Honest limit: the specs, hooks and steering files were authored as
-  repo files before that session. Only the 2026-11-30 session is a
-  logged-in Kiro agent run, and it was a verification pass, not a full
-  build from the specs.
+  repo files before those sessions. Only the two 2026-11-30 sessions are
+  logged-in Kiro agent runs, and they were verification, task-tracking
+  and packaging work, not a full build from the specs.
 
 ## Repository setup (for the main agent, November)
 
