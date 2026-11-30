@@ -19,13 +19,14 @@ reads no environment variables. All demo data is fictional.
 
 ## Honesty note for the narrator (read before recording)
 
-Do not claim a logged-in Kiro agent session ran in this environment:
-none has yet. The `.kiro` spec, hook, and steering files were authored
-as repo files, and the Kiro CLI (2.37.0) is installed with login still
-pending the user's Google SSO step. Say the workflow is "spec, hooks,
-and steering, auditable under `.kiro`" and nothing stronger, until a
-real Kiro agent session runs and the BUILD_LOG records it. The Devpost
-"Kiro usage" writeup must match this note word for word in substance.
+Say only what is true. Two logged-in Kiro CLI sessions (v3.7.1) ran in
+this repo on 2026-11-30: a verification pass and an M5 packaging pass,
+both recorded in `BUILD_LOG.md`. The `.kiro` spec, hook, and steering
+files were authored as repo files before those sessions, and the
+sessions were not a full build from the specs. Say the workflow is
+"spec, hooks, and steering, auditable under `.kiro`, plus two real Kiro
+CLI verification and packaging sessions" and nothing stronger. The
+Devpost "Kiro usage" writeup matches this note in substance.
 
 ## Recording checklist
 
