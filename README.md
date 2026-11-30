@@ -98,11 +98,17 @@ variables. Judges need nothing but the URL.
 - Hooks: `.kiro/hooks/test-and-lint.json` plus a pre-commit hook that
   runs tests and lint on commit.
 - Steering: `.kiro/steering/` (product and technical constraints).
-- Not yet done: no logged-in Kiro agent session has run in this
-  environment. The Kiro CLI (2.37.0) is installed, but login needs the
-  user's Google SSO step, which is a main-agent item. The `.kiro`
-  files were authored as repo files, and the Devpost writeup must say
-  exactly this until a real Kiro agent session runs.
+- Real Kiro session: on 2026-11-30 a logged-in Kiro CLI (3.7.1,
+  Google sign-in, Kiroween credits account) ran `kiro-cli chat` in this
+  repo. It verified the work (43 tests passing, lint at 0 errors,
+  build succeeding), ticked tasks M2 to M4 in
+  `.kiro/specs/dead-stack-resurrector/tasks.md`, and added a dated
+  "Verification log" there. M5 (hosted URL and build log) is still
+  unchecked.
+- Honest limit: the specs, hooks and steering files were authored as
+  repo files before that session. Only the 2026-11-30 session is a
+  logged-in Kiro agent run, and it was a verification pass, not a full
+  build from the specs.
 
 ## Repository setup (for the main agent, November)
 
