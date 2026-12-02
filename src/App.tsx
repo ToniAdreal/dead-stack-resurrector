@@ -22,8 +22,8 @@ export default function App() {
         ))}
       </ol>
       <p>
-        Milestones 1 to 4 are complete: scaffold, analyzer/spec generator,
-        resurrection engine, and the diff viewer plus test panel below.
+        Milestones 1 to 5 are complete: scaffold, analyzer/spec generator,
+        resurrection engine, and the diff viewer plus test panel below; M5 is this hosted demo.
         Together they demo the full loop end to end.
       </p>
       <section>
